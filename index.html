@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Waras mubarak, Asma</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="pssst... Asma 👀">
+<meta property="og:description" content="There's a coconut here with your name on it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#4a0f2e;--berry:#c4175a;--cream:#fff6e6;--sand:#ffe2b8}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#ff9cbb;color:var(--ink);font:500 17px/1.55 Quicksand,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2{font:800 clamp(34px,9vw,58px)/1.05 "Baloo 2","Trebuchet MS",sans-serif;margin:0;max-width:13em;text-wrap:balance}
+h2{font-size:clamp(30px,7.5vw,46px)}
+p{margin:0;max-width:34em;text-wrap:pretty}
+svg{display:block;overflow:visible}
+
+/* the beach */
+#scene,#scene>*{position:fixed;pointer-events:none}
+#scene{inset:0;overflow:hidden;background:linear-gradient(#ff94b6,#ffc3c0 45%,#ffe3c4 66%)}
+#night{inset:0;background:linear-gradient(#2a0a2b,#6d1a4b 48%,#c2456c 66%);opacity:0;transition:opacity 1.4s}
+#stars{inset:0 0 40%;opacity:0;transition:opacity 1.4s;width:100%;height:60%}
+#sun{left:50%;bottom:27%;width:min(56vw,340px);aspect-ratio:1;margin-left:calc(min(56vw,340px)/-2);border-radius:50%;background:linear-gradient(#fff3cf,#ffd08a);transition:transform 1.4s}
+#shore{left:0;bottom:0;width:100%;height:38%}
+#isle{right:6%;bottom:37%;width:min(24vw,150px)}
+.leaf{top:-20px;width:min(46vw,330px);transform-origin:0 0;animation:sway 7s ease-in-out infinite alternate}
+.leaf.l{left:-24px}.leaf.r{right:-24px;transform-origin:100% 0}
+#dusk{inset:0;background:#3a0d33;opacity:0;transition:opacity 1.4s}
+.dark #night,.dark #stars{opacity:1}.dark #dusk{opacity:.66}.dark #sun{transform:translateY(120%)}
+@keyframes sway{to{transform:rotate(3deg)}}
+
+/* screens */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.screen{position:relative;min-height:100%;display:none;flex-direction:column;align-items:center;justify-content:space-evenly;gap:18px;text-align:center;padding:clamp(76px,13vh,130px) max(20px,5vw) 34px}
+.screen.on{display:flex;animation:in .6s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.say{display:grid;gap:12px;justify-items:center}
+.dark .screen{color:#fff3ea}
+.hand{font:600 clamp(24px,6.4vw,32px)/1.15 Caveat,cursive}
+.art{width:min(66vw,40vh,340px)}
+button{font:700 18px/1.2 Quicksand,"Trebuchet MS",sans-serif;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.dark :focus-visible{outline-color:#fff}
+.go{min-height:54px;padding:14px 30px;border:0;border-radius:99px;background:var(--berry);color:#fff;box-shadow:0 5px 0 #7d0c3a;transition:transform .12s,box-shadow .12s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #7d0c3a}
+.wait{visibility:hidden}
+#bar{position:fixed;z-index:6;inset:12px 14px auto;display:flex;justify-content:space-between}
+#bar button{min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--cream);color:var(--ink);font-size:15px}
+#back.off{visibility:hidden}
+
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(2deg)}}
+
+#choice{position:relative;width:min(100%,440px);height:150px}
+#choice button{position:absolute;top:6px;left:50%}
+#yes{translate:calc(-100% - 8px)}
+#no{translate:8px;min-height:54px;padding:14px 26px;border:0;border-radius:99px;background:var(--cream);transition:transform .22s}
+
+#nut{border:0;background:none;padding:0}
+#nut.hit svg{animation:hit .28s}
+@keyframes hit{30%{transform:rotate(-6deg) scale(.95)}65%{transform:rotate(5deg) scale(1.03)}}
+#lid{transition:transform .9s cubic-bezier(.2,1.3,.4,1);transform-origin:200px 90px}
+#flesh,#pop{opacity:0}
+.open #flesh{opacity:1}
+.open #lid{transform:translate(10px,-25px) rotate(20deg)}
+.open #pop{opacity:1;animation:pop .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:translateY(70px)}}
+.open svg{transform:scale(.9);transform-origin:50% 100%}
+#crack{stroke-dasharray:5;stroke-dashoffset:5;transition:stroke-dashoffset .15s}
+
+#wishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,820px)}
+#wishes button{min-height:148px;padding:12px;border:0;border-radius:26px;background:#ffd3d6;display:grid;place-items:center;font-size:16px;line-height:1.35;transition:background .3s}
+#wishes svg{width:88px}
+#wishes .got{background:var(--cream);animation:in .4s both}
+@media(min-width:680px){#wishes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#env{border:0;background:none;padding:0;width:min(84vw,400px)}
+#paper{background:var(--cream);color:var(--ink);text-align:left;padding:clamp(24px,6vw,46px);width:min(100%,620px);border-radius:6px;box-shadow:0 10px 0 #e5899f;rotate:-.6deg}
+#paper p{margin-bottom:1em}
+#paper .hand{margin-bottom:.6em}#paper .hand:last-child{margin:0}
+
+#boom{cursor:pointer;touch-action:manipulation;justify-content:space-between}
+#count{font:800 clamp(80px,26vw,150px)/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+#pals{width:min(88vw,46vh,440px)}
+#pg,#rb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+#pg{transform:translateX(-34px)}#rb{transform:translateX(34px)}
+.hugged #pg{transform:translateX(22px) rotate(6deg)}.hugged #rb{transform:translateX(-22px) rotate(-6deg)}
+#love{opacity:0;transform:scale(.2);transform-origin:200px 14px;transition:.6s .3s cubic-bezier(.2,1.6,.4,1)}
+.hugged #love{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b0713f"/><stop offset="1" stop-color="#7f4526"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14695a"/><stop offset="1" stop-color="#2f9c78"/></linearGradient>
+  <clipPath id="cn"><ellipse cx="120" cy="126" rx="98" ry="102"/></clipPath>
+  <clipPath id="ct"><path d="M0-20H240V92L216 92 194 82 170 98 146 84 120 99 94 84 70 98 46 82 22 92 0 92Z"/></clipPath>
+  <clipPath id="cb"><path d="M0 250H240V92L216 92 194 82 170 98 146 84 120 99 94 84 70 98 46 82 22 92 0 92Z"/></clipPath>
+  <path id="heart" d="M0 9C-26-10-14-28 0-14 14-28 26-10 0 9Z"/>
+  <g id="shell">
+    <ellipse cx="120" cy="126" rx="98" ry="102" fill="url(#gn)"/>
+    <g clip-path="url(#cn)">
+      <path d="M190 10C222 90 190 200 70 224L240 250V10Z" fill="#5f2f1b" opacity=".45"/>
+      <g fill="none" stroke="#5f2f1b" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M58 62q10-16 26-24M44 88q4-10 9-16M100 40q12-6 28-5M150 42q16 6 26 18M40 172q8 18 22 28M92 208q22 8 44 4M164 200q18-10 26-26M196 96q6 14 5 28M30 120q-2 12 1 22"/></g>
+      <path d="M44 92C54 58 78 40 104 36" fill="none" stroke="#e0a872" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+    </g>
+  </g>
+  <g id="face">
+    <ellipse cx="84" cy="142" rx="11" ry="13" fill="#34150c"/><ellipse cx="156" cy="142" rx="11" ry="13" fill="#34150c"/>
+    <circle cx="88" cy="137" r="4" fill="#fff"/><circle cx="160" cy="137" r="4" fill="#fff"/>
+    <ellipse cx="62" cy="164" rx="13" ry="8" fill="#ff86a4"/><ellipse cx="178" cy="164" rx="13" ry="8" fill="#ff86a4"/>
+    <path d="M106 158q14 18 28 0" fill="none" stroke="#34150c" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="bow"><path d="M0 0C-16-26-48-28-46-4-46 20-16 18 0 0 16-26 48-28 46-4 46 20 16 18 0 0Z" fill="#e8296f"/><path d="M0 0C-14-6-26-8-36-6M0 0C14-6 26-8 36-6" stroke="#9c1148" stroke-width="3" fill="none" stroke-linecap="round"/><circle r="9" fill="#ff7ba6"/></g>
+  <g id="nutty"><use href="#shell"/><use href="#face"/><use href="#bow" transform="translate(172 42) rotate(24)"/></g>
+  <g id="penguin">
+    <ellipse cx="70" cy="196" rx="20" ry="8" fill="#ff9d3c"/><ellipse cx="110" cy="196" rx="20" ry="8" fill="#ff9d3c"/>
+    <path d="M90 14C38 14 24 74 24 122 24 172 52 194 90 194s66-22 66-72C156 74 142 14 90 14Z" fill="#33304f"/>
+    <path d="M132 34C152 80 146 150 104 193 140 188 156 164 156 122 156 84 148 52 132 34Z" fill="#1f1c38"/>
+    <path d="M90 58C72 36 44 50 46 82 34 130 48 184 90 184s56-54 44-102C136 50 108 36 90 58Z" fill="#fffaf2"/>
+    <circle cx="70" cy="80" r="7" fill="#1f1c38"/><circle cx="110" cy="80" r="7" fill="#1f1c38"/><circle cx="72.500" cy="77" r="2.500" fill="#fff"/><circle cx="112.500" cy="77" r="2.500" fill="#fff"/>
+    <ellipse cx="57" cy="95" rx="9" ry="6" fill="#ffb0c2"/><ellipse cx="123" cy="95" rx="9" ry="6" fill="#ffb0c2"/>
+    <path d="M80 90h20l-10 12Z" fill="#ff9d3c"/>
+    <use href="#bow" transform="translate(90 18) scale(.55)"/>
+  </g>
+  <g id="rabbit">
+    <path d="M62 70C36 26 44-22 62-20 82-18 84 30 80 66ZM118 70C144 26 136-22 118-20 98-18 96 30 100 66Z" fill="#fffaf2"/>
+    <path d="M65 56C52 24 56-6 63-6 73-4 74 30 72 56ZM115 56C128 24 124-6 117-6 107-4 106 30 108 56Z" fill="#ffb0c2"/>
+    <ellipse cx="66" cy="194" rx="24" ry="10" fill="#f3dcd2"/><ellipse cx="114" cy="194" rx="24" ry="10" fill="#f3dcd2"/>
+    <ellipse cx="90" cy="150" rx="54" ry="48" fill="#fffaf2"/><path d="M128 114C140 150 122 186 90 198 128 198 144 176 144 150 144 134 138 122 128 114Z" fill="#f3dcd2"/>
+    <ellipse cx="90" cy="86" rx="56" ry="47" fill="#fffaf2"/>
+    <circle cx="68" cy="84" r="7" fill="#4a0f2e"/><circle cx="112" cy="84" r="7" fill="#4a0f2e"/><circle cx="70.500" cy="81" r="2.500" fill="#fff"/><circle cx="114.500" cy="81" r="2.500" fill="#fff"/>
+    <ellipse cx="54" cy="99" rx="10" ry="6" fill="#ffb0c2"/><ellipse cx="126" cy="99" rx="10" ry="6" fill="#ffb0c2"/>
+    <path d="M84 94h12l-6 7Z" fill="#e8296f"/><path d="M90 101q-6 8-12 3M90 101q6 8 12 3" fill="none" stroke="#4a0f2e" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="frond"><path d="M0 0C70-6 190 10 268 118 246 104 240 106 232 112 226 92 214 88 200 100 196 74 180 74 166 86 160 60 142 60 128 74 122 48 104 46 92 60 84 36 66 34 56 46 48 26 26 20 0 24Z" fill="url(#gl)"/><path d="M0 8C80 6 180 30 256 106" fill="none" stroke="#8fd3a4" stroke-width="3" opacity=".7"/></g>
+</defs></svg>
+
+<div id="scene" aria-hidden="true">
+  <div id="night"></div><svg id="stars"></svg><div id="sun"></div>
+  <svg id="isle" viewBox="0 0 150 90"><path d="M0 90C30 62 110 58 150 90Z" fill="#b96a83"/><path d="M78 70C76 48 82 32 90 20" stroke="#8d4560" stroke-width="5" fill="none"/><path d="M90 20C74 6 58 12 50 26 66 18 78 18 90 20 94 2 116 0 126 14 112 12 100 14 90 20 108 18 120 28 122 42 112 30 102 24 90 20 80 26 74 34 74 46 68 34 76 22 90 20Z" fill="#8d4560"/></svg>
+  <svg id="shore" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100V100H0Z" fill="#6cc6c4"/><path d="M0 0H100V14C70 20 40 8 0 16Z" fill="#a9dcd2"/><path d="M0 40C30 30 60 48 100 36V100H0Z" fill="#fff6e6"/><path d="M0 46C30 36 60 54 100 42V100H0Z" fill="#ffe2b8"/><path d="M0 78C34 66 66 84 100 72V100H0Z" fill="#fbcb95"/></svg>
+  <div id="dusk"></div>
+  <svg class="leaf l" viewBox="0 0 280 200"><use href="#frond" transform="rotate(38) scale(.8)"/><use href="#frond" transform="rotate(-2)"/></svg>
+  <svg class="leaf r" viewBox="0 0 280 200" style="animation-delay:-3s"><g transform="translate(280 0) scale(-1 1)"><use href="#frond" transform="rotate(38) scale(.8)"/><use href="#frond" transform="rotate(-2)"/></g></svg>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bar"><button id="back" class="off">Back</button><button id="snd" aria-pressed="true">Sound on</button></div>
+
+<main style="height:100%">
+<section class="screen on">
+  <div class="say"><p class="hand">pssst... Asma 👀</p><h1>There's a coconut here with your name on it.</h1><p>No, really. It's been sitting here all day waiting for you.</p></div>
+  <svg class="art bob" viewBox="0 0 240 240" role="img" aria-label="A smiling coconut wearing a pink bow"><use href="#nutty"/></svg>
+  <button class="go" data-next>go say hi to it</button>
+</section>
+
+<section class="screen">
+  <div class="say"><h2>Do you, 67 Asma, accept this coconut?</h2><p id="plea">Think carefully. It has feelings.</p></div>
+  <svg class="art" viewBox="0 0 240 240" role="img" aria-label="A penguin holding a small coconut"><g transform="translate(30 6) scale(1.04)"><use href="#penguin"/><use href="#nutty" transform="translate(52 104) scale(.32)"/><path d="M30 104C32 134 44 146 60 142M150 104C148 134 136 146 120 142" stroke="#33304f" stroke-width="17" stroke-linecap="round" fill="none"/></g></svg>
+  <div id="choice"><button class="go" id="yes" data-next>yesss</button><button id="no">no</button></div>
+</section>
+
+<section class="screen" id="crackS">
+  <div class="say" aria-live="polite"><h1 id="ct1">Okay. Now crack it.</h1><p id="ct2">Tap the coconut. Don't be shy, it signed up for this.</p></div>
+  <button id="nut" aria-label="Tap to crack the coconut"><svg class="art" viewBox="0 0 240 240">
+    <g id="flesh"><ellipse cx="120" cy="91" rx="93" ry="27" fill="#5f2f1b"/><ellipse cx="120" cy="91" rx="86" ry="23" fill="#fffaf2"/><ellipse cx="120" cy="95" rx="66" ry="15" fill="#d9eef0"/></g>
+    <g id="lid"><g clip-path="url(#ct)"><use href="#shell"/></g><use href="#bow" transform="translate(172 42) rotate(24)"/></g>
+    <g id="pop"><use href="#heart" transform="translate(76 62) scale(1.300) rotate(-14)" fill="#ff7ba6"/><use href="#heart" transform="translate(116 46) scale(2.100)" fill="#e8296f"/><use href="#heart" transform="translate(150 78) scale(1.100) rotate(16)" fill="#ffb03a"/></g>
+    <g clip-path="url(#cb)"><use href="#shell"/><use href="#face"/></g>
+    <path id="crack" pathLength="5" d="M22 92 46 82 70 98 94 84 120 99 146 84 170 98 194 82 216 92" fill="none" stroke="#fff3dc" stroke-width="5" stroke-linejoin="round"/>
+  </svg></button>
+  <button class="go wait" id="ctn" data-next>what else is in there?</button>
+</section>
+
+<section class="screen">
+  <div class="say"><h2>Six baby coconuts. One wish in each.</h2><p id="wp">Tap them open. All of them. I'm watching.</p></div>
+  <div id="wishes"></div>
+  <button class="go" data-next>next, there's post for you</button>
+</section>
+
+<section class="screen">
+  <div class="say" id="ltop"><h2>You've got a letter 💌</h2><p>Tap to open it. Tissues optional.</p></div>
+  <button id="env" aria-label="Open the letter"><svg viewBox="0 0 320 210"><rect width="320" height="210" rx="12" fill="#fff6e6"/><path d="M0 200 128 104H192L320 200Q318 210 308 210H12Q2 210 0 200Z" fill="#ffe0d6"/><path d="M4 6 146 118Q160 128 174 118L316 6Q312 0 306 0H14Q8 0 4 6Z" fill="#ffc2cd"/><use href="#heart" transform="translate(160 116) scale(1.900)" fill="#c4175a"/></svg></button>
+  <article id="paper" hidden>
+    <p class="hand">Waras mubarak, Asma ♡</p>
+    <p>So the whole world is busy counting down to a new year, and I'm over here thinking the 31st already has its main event. It's you. Obviously it's you.</p>
+    <p>I hope this year goes easy on you. I hope you laugh so hard it gets embarrassing. I hope the heavy days stay short, and the good ones keep finding you even when you're not looking for them.</p>
+    <p>And if a day ever does feel heavy, you don't have to make it sound okay before you tell me. Half a sentence is enough. Even just a potato emoji. I'll get it. 🥔</p>
+    <p>Thank you for being my best friend. Dar es Salaam is very lucky to have you, and I hope it knows that.</p>
+    <p>Now go eat something amazing and carry on being the smart baddie potato bhen that you are.</p>
+    <p class="hand">With way too much love,<br>your idiot ♡</p>
+  </article>
+  <button class="go wait" id="ln" data-next>okay, now look up</button>
+</section>
+
+<section class="screen" id="boom">
+  <div class="say"><h2 id="bt">It's the 31st. The sky is yours.</h2><p id="bp">Everyone else thinks tonight's fireworks are for new year. Tap the sky.</p></div>
+  <div><div id="count">0</div><p class="hand" id="cl">fireworks so far</p></div>
+  <button class="go wait" id="bn" data-next>one last thing</button>
+</section>
+
+<section class="screen" id="end">
+  <div class="say" aria-live="polite"><h1 id="et">Come here.</h1><p id="ep">No waras is complete without a hug. I just made that rule up, but it's a good rule.</p></div>
+  <svg id="pals" viewBox="0 0 400 240" role="img" aria-label="A penguin and a rabbit hugging"><g id="rb"><use href="#rabbit" transform="translate(196 30)"/></g><g id="pg"><use href="#penguin" transform="translate(24 28)"/></g><g id="love"><use href="#heart" transform="translate(200 14) scale(2)" fill="#ff5c92"/></g></svg>
+  <button class="go" id="hug">hug 🫂</button>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('.screen')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=(a,b)=>a+Math.random()*(b-a);
+let at=0,run=0;
+
+// stars
+$('stars').innerHTML=Array.from({length:60},()=>`<circle cx="${R(0,100)}%" cy="${R(0,100)}%" r="${R(.6,1.9)}" fill="#ffe9d6"/>`).join('');
+
+// sound
+let ac,loud=true;
+const tone=(f,t=.2,type='sine',v=.12,d=0,to=f)=>{if(!loud)return;try{ac??=new (window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t)}catch{}};
+const knock=()=>tone(300,.12,'triangle',.4,0,120),yay=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.45,'sine',.12,i*.11)),pop=()=>tone(420,.14,'sine',.15,0,880);
+$('snd').onclick=()=>{loud=!loud;$('snd').textContent=loud?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',loud)};
+
+// confetti and fireworks
+const c=$('fx'),x=c.getContext('2d'),cols=['#ffd166','#ff5c92','#fff6e6','#7fe0d6','#ff9d3c'];let P=[],W,H,live=false,last=0;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+const tick=t=>{const k=Math.min((t-last)/16.7,3);last=t;x.clearRect(0,0,W,H);P=P.filter(p=>(p.l-=k)>0&&p.y<H+30);for(const p of P){p.vy+=p.g*k;p.vx*=p.f**k;p.vy*=p.f**k;p.x+=p.vx*k;p.y+=p.vy*k;x.globalAlpha=Math.min(1,p.l/25);x.fillStyle=p.c;if(p.spark){x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}else{x.save();x.translate(p.x,p.y);x.rotate(p.l*.08*p.w);x.scale(1,Math.cos(p.l*.13));x.fillRect(-p.s,-p.s/2,p.s*2,p.s);x.restore()}}x.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else live=false};
+const go=()=>{if(!live){live=true;last=performance.now();requestAnimationFrame(tick)}};
+const confetti=(n=130,px=W/2,py=H*.5)=>{if(calm)return;for(let i=0;i<n;i++){const a=R(-Math.PI,0),v=R(4,17);P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.22,f:.975,l:R(110,190),s:R(4,7),w:R(-1,1),c:cols[i%5]})}go()};
+const fire=(px,py)=>{tone(R(130,190),.5,'triangle',.14,0,45);if(calm)return;const q=cols[Math.random()*5|0],r=R(3.5,6.5);for(let i=0;i<44;i++){const a=i/44*6.283,v=r*(i%2?1:.62);P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.045,f:.965,l:R(45,80),s:R(1.6,3),c:i%2?q:'#fff6e6',spark:1})}go()};
+
+// moving between screens
+const show=n=>{at=n;run++;S.forEach((s,i)=>s.classList.toggle('on',i===n));document.body.classList.toggle('dark',n>4);$('back').classList.toggle('off',!n);scrollTo(0,0);[,resetNo,resetNut,resetWish,resetEnv,resetBoom,resetHug][n]?.()};
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();pop();show(at+1)}));
+$('back').onclick=()=>show(at-1);
+
+// the no button
+const nos=['no','are you sure','it can hear you','wow okay','it is crying','fine, yes'];let nn;
+const resetNo=()=>{nn=0;$('no').textContent=nos[0];$('no').style.transform='';$('plea').textContent='Think carefully. It has feelings.'};
+$('no').onclick=()=>{if(nn>=5){pop();return show(2)}nn++;const b=$('no'),box=$('choice');b.textContent=nos[nn];knock();
+  if(nn===5){b.style.transform='translate(0,0)';$('plea').textContent="See? Knew you'd come around.";return}
+  $('plea').textContent=['','Asma.','ASMA.','The penguin carried it all this way.','I am telling everyone about this.'][nn];
+  const min=-box.clientWidth/2-8,max=box.clientWidth/2-8-b.offsetWidth;b.style.transform=`translate(${nn%2?R(min,min*.6):R(max*.5,max)}px,${R(72,88)}px)`};
+
+// the coconut
+let hits;const nut=$('nut');
+const resetNut=()=>{hits=0;nut.classList.remove('open');$('crack').style.cssText='';$('ctn').classList.add('wait');$('ct1').textContent='Okay. Now crack it.';$('ct2').textContent="Tap the coconut. Don't be shy, it signed up for this."};
+nut.onclick=()=>{if(hits>=5)return;hits++;knock();nut.classList.remove('hit');void nut.offsetWidth;nut.classList.add('hit');$('crack').style.strokeDashoffset=5-hits;
+  if(hits<5){$('ct2').textContent=['','Is that all you have?','Okay, it felt that one.','Ooh. Something moved.','ONE MORE. GO.'][hits];return}
+  nut.classList.add('open');$('crack').style.opacity=0;$('ct1').textContent='Waras mubarak, Asma! 🥥';$('ct2').textContent="Not the usual birthday. The coconut one. And I wasn't going to let it go by quietly.";$('ctn').classList.remove('wait');yay();const r=nut.getBoundingClientRect();confetti(150,r.left+r.width/2,r.top+r.height*.4)};
+
+// wishes
+const W6=["A year that's gentle with you. Suspiciously gentle.","Good sleep, good food, and nobody testing your patience.","Big wins, and you actually admitting they were yours.","People who stay, listen, and save you the last bite.","Every dua you make, answered even better than you asked.","Me, still annoying you. Sorry, this one's non-negotiable."];
+const resetWish=()=>{let k=0;$('wp').textContent="Tap them open. All of them. I'm watching.";$('wishes').innerHTML=W6.map((_,i)=>`<button aria-label="Open wish ${i+1}"><svg viewBox="0 0 240 240"><use href="#nutty"/></svg></button>`).join('');
+  [...$('wishes').children].forEach((b,i)=>b.onclick=()=>{if(b.className)return;b.className='got';b.textContent=W6[i];b.removeAttribute('aria-label');pop();const r=b.getBoundingClientRect();confetti(22,r.left+r.width/2,r.top+r.height/2);if(++k===6){$('wp').textContent='All six are yours now. No refunds.';yay()}})};
+
+// letter
+const resetEnv=()=>{$('env').hidden=$('ltop').hidden=false;$('paper').hidden=true;$('ln').classList.add('wait')};
+$('env').onclick=()=>{$('env').hidden=$('ltop').hidden=true;$('paper').hidden=false;$('ln').classList.remove('wait');pop();confetti(50);scrollTo(0,0)};
+
+// 67 fireworks
+let f;
+const resetBoom=()=>{f=0;$('count').textContent=0;$('cl').textContent='fireworks so far';$('bn').classList.add('wait');$('bt').textContent="It's the 31st. The sky is yours.";$('bp').textContent="Everyone else thinks tonight's fireworks are for new year. Tap the sky."};
+const one=(a,b)=>{$('count').textContent=++f;fire(a,b)};
+$('boom').addEventListener('click',e=>{if(f>=6)return;one(e.clientX,e.clientY);
+  if(f===6){const me=run;$('bt').textContent='Okay stand back, I got this.';$('bp').textContent='Hold on to your potato.';const auto=()=>{if(me!==run)return;if(f<67){one(R(W*.08,W*.92),R(H*.08,H*.6));return setTimeout(auto,Math.max(55,230-f*5))}
+    $('bt').textContent='67 fireworks for 67 Asma.';$('bp').textContent='Yes, I counted. New year can have the leftovers.';$('cl').textContent='all yours';$('bn').classList.remove('wait');yay()};setTimeout(auto,500)}});
+
+// hug
+let hugged;
+const resetHug=()=>{hugged=false;$('end').classList.remove('hugged');$('et').textContent='Come here.';$('ep').textContent="No waras is complete without a hug. I just made that rule up, but it's a good rule.";$('hug').textContent='hug 🫂'};
+$('hug').onclick=()=>{if(hugged){pop();return show(0)}hugged=true;$('end').classList.add('hugged');$('et').textContent='Waras mubarak, my favourite potato.';$('ep').textContent='Hug delivered, extra squish. P.S. yes, I really made you an entire website about a coconut. 😭';$('hug').textContent='again, from the start';yay();confetti(180)};
+
+}
+</script>
+</body>
+</html>
